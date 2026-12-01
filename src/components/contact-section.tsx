@@ -65,8 +65,10 @@ function CopyEmailButton() {
 	);
 }
 
-// Contact: the page's close. One Display line, "Let's talk." in Quiet Slate
-// then the email in Ink as selectable text, the two actions, and quiet links.
+// Contact: the page's close, and a mirror of the Opening. One Display line,
+// then the email beside its two actions, then quiet links. The Opening's
+// ribbon returns, smaller, at the band's right edge; on phones it is a plain
+// colour band along the bottom.
 export function ContactSection() {
 	const { contact } = portfolio;
 
@@ -76,24 +78,30 @@ export function ContactSection() {
 			aria-labelledby="contact-title"
 			className="band contact-band"
 		>
+			<div className="contact-ribbon" aria-hidden="true" />
 			<div className="rails">
-				<h2 id="contact-title" className="contact-statement text-display">
-					<span className="quiet">{contact.lead}</span>{" "}
-					<BreakableEmail address={contact.email.address} />
+				<h2 id="contact-title" className="text-display">
+					{contact.statement.lead}{" "}
+					<span className="quiet">{contact.statement.continuation}</span>
 				</h2>
 
-				<div className="contact-actions">
-					<ButtonLink href={`mailto:${contact.email.address}`}>
-						{contact.email.send}
-					</ButtonLink>
-					<CopyEmailButton />
+				<div className="contact-row">
+					<p className="contact-email">
+						<BreakableEmail address={contact.email.address} />
+					</p>
+					<div className="contact-actions">
+						<ButtonLink href={`mailto:${contact.email.address}`}>
+							{contact.email.send}
+						</ButtonLink>
+						<CopyEmailButton />
+					</div>
 				</div>
 
 				<ul className="contact-links" aria-label="Other ways to connect">
 					{contact.links.map((link) => (
 						<li key={link.label}>
-							{/* Plain text links, as in the mock: the button's chevron is the
-							one arrow here, so it points to the main action. */}
+							{/* Plain text links: the button's chevron is the one arrow
+							here, so it points to the main action. */}
 							<ActionLink
 								href={link.href}
 								target="_blank"

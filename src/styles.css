@@ -1545,15 +1545,39 @@ body,
 		}
 	}
 
-	/* Contact: the page's close on Pale Paper. One Display line, "Let's talk."
-	in Quiet Slate then the email in Ink, the two actions, and quiet links. */
+	/* Contact: the page's close on Pale Paper, and a mirror of the Opening. One
+	Display line, the email beside its two actions, quiet links, and the
+	Opening's ribbon returning at the right edge. */
 	.contact-band {
+		--ribbon-band: 3.5rem;
+		overflow: hidden;
 		background: var(--neutral-25);
 	}
 
-	/* The email wraps at the break points its markup offers (after the "@" and
-	the dots); it splits inside a word only if one part still cannot fit. */
-	.contact-statement {
+	/* The rails and their borders sit above the ribbon, as they cross the
+	Opening's field. */
+	.contact-band .rails {
+		z-index: 1;
+		padding-block: 3rem 6rem;
+	}
+
+	.contact-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.5rem;
+		margin-top: 1.5rem;
+	}
+
+	/* The email at Title size, as selectable text. It wraps at the break
+	points its markup offers (after the "@" and the dots); it splits inside a
+	word only if one part still cannot fit. */
+	.contact-email {
+		min-width: 0;
+		color: var(--neutral-990);
+		font-family: var(--font-display);
+		font-size: var(--text-title);
+		line-height: 1.2;
 		overflow-wrap: break-word;
 	}
 
@@ -1562,14 +1586,92 @@ body,
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.75rem;
-		margin-top: 2rem;
 	}
 
 	.contact-links {
 		display: flex;
 		flex-wrap: wrap;
 		column-gap: 1.5rem;
-		margin-top: 1rem;
+		margin-top: 1.25rem;
+	}
+
+	/* Phones: the ribbon is a plain colour band along the bottom, above the
+	footer, mirroring the Opening's band at the top. */
+	.contact-ribbon {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 3rem;
+		background: linear-gradient(
+			100deg,
+			var(--field-violet) 0%,
+			var(--field-magenta) 40%,
+			var(--field-orange) 75%,
+			var(--field-lemon) 100%
+		);
+	}
+
+	/* From 768px: the Opening's curve, smaller. A quarter ellipse centred on
+	its box's top right corner, entering at the top of the band and sweeping
+	down to the screen's right edge, in the Opening's colour order (violet
+	where it enters, lemon at the tip). A Pale Paper ellipse on the same centre
+	makes its width even. No text sits on it. */
+	@media (min-width: 48rem) {
+		.contact-band {
+			--ribbon-band: 3rem;
+			--ribbon-width: clamp(12rem, 24vw, 24rem);
+		}
+
+		.contact-band .rails {
+			padding-block: 4rem;
+		}
+
+		/* Keeps the content clear of the ribbon. The rails meet the screen edges
+		below about 1264px, so on narrow tablets the actions wrap under the email
+		rather than run onto the colour. */
+		.contact-band .rails > * {
+			max-width: calc(
+				100vw -
+				var(--ribbon-width) -
+				2 *
+				var(--rail-inset) -
+				1.5rem
+			);
+		}
+
+		.contact-ribbon {
+			top: 0;
+			left: auto;
+			width: var(--ribbon-width);
+			height: auto;
+			overflow: hidden;
+			border-bottom-left-radius: 100% 100%;
+			background: conic-gradient(
+				from 180deg at 100% 0%,
+				var(--field-lemon) 0deg,
+				var(--field-orange) 28deg,
+				var(--field-magenta) 58deg,
+				var(--field-violet) 90deg
+			);
+		}
+
+		.contact-ribbon::after {
+			position: absolute;
+			top: calc(-1 * (100% - var(--ribbon-band)));
+			right: calc(-1 * (100% - var(--ribbon-band)));
+			width: calc(2 * (100% - var(--ribbon-band)));
+			height: calc(2 * (100% - var(--ribbon-band)));
+			border-radius: 50%;
+			background: var(--neutral-25);
+			content: "";
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.contact-band {
+			--ribbon-band: 3.5rem;
+		}
 	}
 
 	/* The footer keeps the rails to the page's end: one small, quiet row,
