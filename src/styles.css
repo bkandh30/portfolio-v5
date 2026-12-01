@@ -550,83 +550,144 @@ body,
 		}
 	}
 
-	/* Experience: the statement in a 4/12 side column beside ruled roles, as
-	in the approved preview, ending with a quiet Education row. */
-	.career-layout {
+	/* Experience: a split heading over one table. Information fills the width
+	instead of a side column; Education closes the same table. */
+	.career-head {
 		display: grid;
-		gap: var(--head-gap) 4rem;
+		align-items: start;
+		gap: 1.25rem 4rem;
 	}
 
-	.career-layout > * {
+	.career-head > * {
 		min-width: 0;
 	}
 
 	.career-statement {
-		max-width: 38rem;
+		max-width: 44rem;
 	}
 
-	.career > li {
-		border-top: 1px solid var(--neutral-50);
-		padding-block: 1.25rem;
+	.career-lead {
+		max-width: 36em;
+		color: var(--neutral-600);
 	}
 
-	.career > li:first-child {
-		border-top: 0;
-		padding-top: 0;
+	/* Tabular numerals only in the Dates column: in Inter they also widen the
+	hyphens in running text ("event - driven"). */
+	.career {
+		width: 100%;
+		margin-top: var(--head-gap);
+		border-collapse: collapse;
+		font-variant-numeric: normal;
+		text-align: left;
 	}
 
-	.career-top {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.125rem 1.5rem;
-	}
-
-	.career-dates {
+	.career th {
+		padding: 0 2rem 0.625rem 0;
 		color: var(--neutral-500);
-		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
-	}
-
-	.career-bullets {
-		display: grid;
-		gap: 0.375rem;
-		max-width: 44em;
-		margin-top: 0.75rem;
-		color: var(--neutral-600);
-	}
-
-	/* Education: quieter than the roles, at Small size under one label. */
-	.career-education {
-		border-top: 1px solid var(--neutral-50);
-		padding-top: 1.25rem;
-		color: var(--neutral-600);
 		font-size: var(--text-small);
+		font-weight: 400;
 		line-height: var(--text-small--line-height);
 	}
 
-	.career-education-label {
+	.career td {
+		border-top: 1px solid var(--neutral-50);
+		padding: 1rem 2rem 1rem 0;
+		vertical-align: top;
+	}
+
+	.career :is(th, td):last-child {
+		padding-right: 0;
+	}
+
+	.career-when {
+		width: 16%;
+		white-space: nowrap;
+	}
+
+	td.career-when {
 		color: var(--neutral-500);
-		font-family: var(--font-sans);
+		font-size: var(--text-small);
+		line-height: 1.6;
+		font-variant-numeric: tabular-nums;
 	}
 
-	.career-education ul {
-		display: grid;
-		gap: 0.375rem;
-		margin-top: 0.5rem;
+	.career-role {
+		width: 26%;
 	}
 
-	.career-education li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0 1.5rem;
+	.career-title {
+		color: var(--neutral-990);
+		font-family: var(--font-display);
+		font-size: var(--text-lead);
+		line-height: 1.35;
 	}
 
-	@media (min-width: 56.25rem) {
-		.career-layout {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+	.career-company,
+	.career-what {
+		color: var(--neutral-600);
+	}
+
+	.career-what > * + * {
+		margin-top: 0.375rem;
+	}
+
+	.career-education td {
+		padding-block: 0.625rem;
+	}
+
+	.career-education tr:first-child td {
+		border-top-color: var(--neutral-100);
+	}
+
+	/* Phones: each row stacks (dates, title, company, bullets), so the column
+	headers go. */
+	@media (max-width: 47.999rem) {
+		.career,
+		.career tbody,
+		.career tr,
+		.career td {
+			display: block;
+			width: auto;
+		}
+
+		.career thead {
+			display: none;
+		}
+
+		.career tr {
+			border-top: 1px solid var(--neutral-50);
+			padding-block: 1rem;
+		}
+
+		.career td {
+			border: 0;
+			padding: 0;
+		}
+
+		.career-what {
+			margin-top: 0.5rem;
+		}
+
+		.career-education tr {
+			padding-block: 0.625rem;
+		}
+
+		.career-education tr:first-child {
+			border-top-color: var(--neutral-100);
+		}
+
+		.career-education td {
+			padding: 0;
+		}
+	}
+
+	@media (min-width: 48rem) {
+		.career-head {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+
+		.career-lead {
+			padding-top: 0.25rem;
 		}
 	}
 
