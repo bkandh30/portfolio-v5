@@ -1,8 +1,9 @@
 import { portfolio } from "../data/portfolio";
 
-// Experience: the statement in a side column beside ruled roles, newest first,
-// ending with a quiet Education row. It takes over the #experience target the
-// Header links to.
+// Experience: a split heading (the statement left, a lead sentence right) over
+// one table, newest first, that ends with two compact Education rows. It takes
+// over the #experience target the Header links to. Phones stack each row:
+// dates, title, company, then the bullets.
 export function ExperienceSection() {
 	const { experience } = portfolio;
 
@@ -12,47 +13,58 @@ export function ExperienceSection() {
 			aria-labelledby="experience-title"
 			className="band"
 		>
-			<div className="rails career-layout">
-				<h2 id="experience-title" className="career-statement text-statement">
-					{experience.statement.lead}{" "}
-					<span className="quiet">{experience.statement.continuation}</span>
-				</h2>
-
-				<div>
-					<ol className="career">
-						{experience.roles.map((role) => (
-							<li key={`${role.company} ${role.title}`}>
-								<div className="career-top">
-									<h3 className="text-title">{role.title}</h3>
-									<span className="career-dates text-small">{role.dates}</span>
-								</div>
-								{/* The company in Ink, so it reads with the title, apart from the
-								grey bullets: title, who, then what. */}
-								<p className="text-ink">{role.company}</p>
-								<ul className="career-bullets">
-									{role.highlights.map((highlight) => (
-										<li key={highlight}>{highlight}</li>
-									))}
-								</ul>
-							</li>
-						))}
-					</ol>
-
-					<div className="career-education">
-						<h3 className="career-education-label text-small">Education</h3>
-						<ul>
-							{experience.education.map((entry) => (
-								<li key={entry.degree}>
-									<span>
-										<span className="text-ink">{entry.degree}</span>,{" "}
-										{entry.school}
-									</span>
-									<span className="career-dates">{entry.dates}</span>
-								</li>
-							))}
-						</ul>
-					</div>
+			<div className="rails">
+				<div className="career-head">
+					<h2 id="experience-title" className="career-statement text-statement">
+						{experience.statement.lead}{" "}
+						<span className="quiet">{experience.statement.continuation}</span>
+					</h2>
+					<p className="career-lead text-lead">{experience.lead}</p>
 				</div>
+
+				<table className="career">
+					<thead>
+						<tr>
+							<th scope="col" className="career-when">
+								Dates
+							</th>
+							<th scope="col" className="career-role">
+								Role
+							</th>
+							<th scope="col">What I did</th>
+						</tr>
+					</thead>
+					<tbody>
+						{experience.roles.map((role) => (
+							<tr key={`${role.company} ${role.title}`}>
+								<td className="career-when">{role.dates}</td>
+								<td className="career-role">
+									<p className="career-title">{role.title}</p>
+									<p className="career-company">{role.company}</p>
+								</td>
+								<td className="career-what">
+									{role.highlights.map((highlight) => (
+										<p key={highlight}>{highlight}</p>
+									))}
+								</td>
+							</tr>
+						))}
+					</tbody>
+					{/* Education closes the same table under a slightly darker rule: the
+					degree in Ink and the school in Slate on one line. */}
+					<tbody className="career-education">
+						{experience.education.map((entry) => (
+							<tr key={entry.degree}>
+								<td className="career-when">{entry.dates}</td>
+								<td colSpan={2}>
+									<span className="sr-only">Education: </span>
+									<span className="text-ink">{entry.degree}</span>,{" "}
+									<span className="career-company">{entry.school}</span>
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
 			</div>
 			<div className="rule" />
 		</section>

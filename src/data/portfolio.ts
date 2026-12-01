@@ -319,14 +319,16 @@ export const portfolio = {
 		],
 	},
 	experience: {
-		// One two-tone sentence, in a side column beside the roles.
-		// Budget: 20 words, 3 lines.
+		// A split heading: the two-tone statement on the left, the lead sentence
+		// on the right. Statement budget: 20 words, 2 lines.
 		statement: {
 			lead: "Where I've worked.",
 			continuation: "From enterprise systems to product engineering.",
 		},
-		// Newest first; must match the Opening's note. Budget: 3 short bullets
-		// per role.
+		// PLACEHOLDER copy until the content pass. One sentence, 18px.
+		lead: "Backend systems first: batch processing at EY, insurance services at Liberty Mutual, and now product engineering at Softpoint.",
+		// One table row each, newest first; must match the Opening's note.
+		// Budget: 3 short bullets per role.
 		roles: [
 			{
 				title: "Software Engineer II",
@@ -353,8 +355,9 @@ export const portfolio = {
 				],
 			},
 		],
-		// The quiet row that ends the section. From the legacy portfolio; exact
-		// degree wording is still to be confirmed at the content pass.
+		// Two compact rows at the end of the same table. From the legacy
+		// portfolio; exact degree wording is still to be confirmed at the content
+		// pass.
 		education: [
 			{
 				degree: "Master of Science in Computer Science",
