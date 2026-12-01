@@ -46,9 +46,6 @@
 	--night-line: #1f2d63;
 	--night-text-secondary: #a3b5d6;
 	--night-link: #7389ff;
-	/* Dashed outlines on night (How I Build's failure steps): the lightest line
-	that stays quieter than the text. */
-	--night-dash: #4b5c9c;
 
 	/* Colour Field hues: only inside a framed field, never for text or small accents. */
 	--field-violet: #8f7ff7;
@@ -56,68 +53,22 @@
 	--field-orange: #ff8a4c;
 	--field-lemon: #f9b900;
 
-	--brand-subtle: var(--brand-25);
-	--brand-soft: var(--brand-50);
 	--brand: var(--brand-600);
 	--brand-hover: var(--brand-700);
-	--brand-deep: var(--brand-800);
 	--text-primary: var(--neutral-990);
-	--text-secondary: var(--neutral-600);
-	--text-muted: var(--neutral-500);
 	--page: var(--neutral-0);
-	--page-subtle: var(--neutral-25);
 	--surface-strong: rgba(255, 255, 255, 0.94);
-	--surface-subtle: var(--neutral-25);
-	--surface-raised: var(--neutral-0);
 	--border-subtle: var(--neutral-50);
-	--border-strong: var(--neutral-100);
 	--selection: var(--brand-50);
-	--glow-brand: var(--brand-50a);
-	--glow-magenta: #f44bcc1f;
-	--glow-orange: #ff611817;
 
 	--background: var(--page);
 	--foreground: var(--text-primary);
-	--card: var(--page);
-	--card-foreground: var(--text-primary);
-	--popover: var(--page);
-	--popover-foreground: var(--text-primary);
-	--primary: var(--brand);
-	--primary-foreground: var(--neutral-0);
-	--secondary: var(--brand-soft);
-	--secondary-foreground: var(--brand-deep);
-	--muted: var(--page-subtle);
-	--muted-foreground: var(--text-muted);
-	--accent: var(--brand-soft);
-	--accent-foreground: var(--brand-hover);
-	--destructive: var(--status-error);
-	--destructive-foreground: var(--neutral-0);
 	--border: var(--border-subtle);
-	--input: var(--border-strong);
 	--ring: var(--brand-600);
-	--chart-1: var(--brand);
-	--chart-2: var(--accent-magenta);
-	--chart-3: var(--accent-orange);
-	--chart-4: var(--status-success);
-	--chart-5: var(--accent-lemon);
-	--radius: 0.625rem;
-	--sidebar: var(--page-subtle);
-	--sidebar-foreground: var(--text-primary);
-	--sidebar-primary: var(--brand);
-	--sidebar-primary-foreground: var(--neutral-0);
-	--sidebar-accent: var(--brand-soft);
-	--sidebar-accent-foreground: var(--brand-hover);
-	--sidebar-border: var(--border-subtle);
-	--sidebar-ring: var(--brand-500);
 
-	--layout-wide-max: 75rem;
-	--layout-content-max: 68rem;
-	--layout-gutter: clamp(1.25rem, 4vw, 4rem);
 	--header-height: 4.5rem;
 	/* The Header bar as drawn: 64px, or 72px once the desktop links appear. */
 	--header-bar: 4rem;
-	--section-space: clamp(4rem, 7vw, 6.5rem);
-	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
 	/* Redesign layout, measured on stripe.com: 1232px of content, 16px inside
 	page-height rails that are simply centred. There is no gutter outside the
@@ -229,42 +180,8 @@
 	--color-lemon: var(--accent-lemon);
 	--color-error: var(--status-error);
 	--color-success: var(--status-success);
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-card: var(--card);
-	--color-card-foreground: var(--card-foreground);
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-primary: var(--primary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-secondary: var(--secondary);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-muted: var(--muted);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-destructive: var(--destructive);
-	--color-destructive-foreground: var(--destructive-foreground);
 	--color-border: var(--border);
-	--color-input: var(--input);
 	--color-ring: var(--ring);
-	--color-chart-1: var(--chart-1);
-	--color-chart-2: var(--chart-2);
-	--color-chart-3: var(--chart-3);
-	--color-chart-4: var(--chart-4);
-	--color-chart-5: var(--chart-5);
-	--radius-sm: calc(var(--radius) - 4px);
-	--radius-md: calc(var(--radius) - 2px);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) + 4px);
-	--color-sidebar: var(--sidebar);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-ring: var(--sidebar-ring);
 }
 
 html,
@@ -390,20 +307,6 @@ body,
 }
 
 @layer components {
-	.site-container,
-	.content-container {
-		width: min(calc(100% - (2 * var(--layout-gutter))), var(--container-max));
-		margin-inline: auto;
-	}
-
-	.site-container {
-		--container-max: var(--layout-wide-max);
-	}
-
-	.content-container {
-		--container-max: var(--layout-content-max);
-	}
-
 	/* Redesign structure: a band spans the viewport, rails frame the content. */
 	.band {
 		position: relative;
