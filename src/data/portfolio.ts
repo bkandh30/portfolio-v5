@@ -210,10 +210,13 @@ export const portfolio = {
 			href: "https://github.com/bkandh30",
 		},
 		stats: {
+			contributions: "Contributions",
 			activeDays: "Active days",
 			longestStreak: "Longest streak",
 			repositories: "Repos with commits",
 		},
+		// Under the calendar, beside the profile link: what the year covers.
+		coverage: "Public repositories, last 12 months",
 		empty: {
 			title: "No public activity in the last year",
 			description:
