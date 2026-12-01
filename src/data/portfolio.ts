@@ -235,6 +235,12 @@ export const portfolio = {
 			continuation:
 				"Each layer hands off to the next, and every tool names where I've used it.",
 		},
+		// Names in a tool's evidence that are employers: they are set a shade
+		// darker than project names, and a tool citing one gets the
+		// professional-use dot. Must match the evidence spelling below.
+		employers: ["Softpoint", "Liberty Mutual", "EY GDS"],
+		// The key under the stage, explaining the dot.
+		professionalKey: "Used in a professional role",
 		// The stack drawn as the system it is: Client, APIs, Services and Data left
 		// to right, on a Platform base. Every tool names where it was used, so each
 		// skill carries its own proof. All mappings are from the approved preview
