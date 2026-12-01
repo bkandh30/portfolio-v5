@@ -372,9 +372,12 @@ export const portfolio = {
 		],
 	},
 	contact: {
-		// The page's closing statement at Display size: the lead in Quiet Slate,
-		// then the email itself in Ink.
-		lead: "Let's talk.",
+		// The page's closing statement: one Display line, two-tone. The
+		// continuation is PLACEHOLDER copy until the content pass.
+		statement: {
+			lead: "Let's talk.",
+			continuation: "I'm open to new roles.",
+		},
 		email: {
 			address: "apply.bhavya.kandhari@gmail.com",
 			send: "Send email",
