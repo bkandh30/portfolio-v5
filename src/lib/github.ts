@@ -11,6 +11,9 @@ export type Contribution = {
 
 const GITHUB_GRAPHQL = "https://api.github.com/graphql";
 const CACHE_TTL = 60 * 60 * 1000;
+// After a failure with nothing cached, wait this long before asking GitHub
+// again, so an outage does not hold up every page view by the full timeout.
+const FAILURE_TTL = 5 * 60 * 1000;
 const REQUEST_TIMEOUT = 4000;
 
 const LEVELS: Record<string, ContributionLevel> = {
@@ -165,7 +168,11 @@ export const getGitHubActivity = createServerFn({ method: "GET" }).handler(
 		} catch (error) {
 			console.error("Failed to load GitHub activity", error);
 			// a stale calendar is more useful than an empty section while GitHub recovers
-			return cache?.value ?? { status: "unavailable" };
+			const value: GitHubActivityData = cache?.value ?? {
+				status: "unavailable",
+			};
+			cache = { value, expiresAt: Date.now() + FAILURE_TTL };
+			return value;
 		}
 	},
 );

@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import { portfolio } from "../data/portfolio";
 import type { Contribution, GitHubActivityData } from "../lib/github";
+import { useOverflowsX } from "../lib/use-overflows-x";
 import { ActionLink } from "./ui/button";
 
 const MONTH = new Intl.DateTimeFormat("en-US", {
@@ -40,9 +42,10 @@ function describe({ count, date }: Contribution) {
 }
 
 // The standard GitHub calendar, drawn as a grid whose week columns share the
-// panel's width, so it fills the panel at every desktop width. Server
-// rendered, with no script. Phones keep a 760px minimum and scroll; the
-// right-to-left wrapper opens them on the newest week.
+// content width, so square cells fill it at every desktop width. Server
+// rendered. Phones keep a 40rem minimum and scroll inside their own box; the
+// right-to-left wrapper opens them on the newest week. Only while it scrolls is
+// the box a named region with a Tab stop.
 function ContributionCalendar({
 	contributions,
 	total,
@@ -50,20 +53,23 @@ function ContributionCalendar({
 	contributions: Contribution[];
 	total: string;
 }) {
+	const ref = useRef<HTMLDivElement>(null);
+	const scrollArea = useOverflowsX(ref)
+		? ({
+				role: "region",
+				"aria-label": "Contribution calendar",
+				tabIndex: 0,
+			} as const)
+		: {};
+
 	const weeks: Contribution[][] = [];
 	for (let index = 0; index < contributions.length; index += 7) {
 		weeks.push(contributions.slice(index, index + 7));
 	}
 	const labels = monthLabels(weeks);
-	const summary = `${total} contributions in the last year`;
 
 	return (
-		<section
-			className="calendar-scroll"
-			aria-label={`${summary}, scrollable`}
-			// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable calendar must be reachable by keyboard
-			tabIndex={0}
-		>
+		<div ref={ref} className="calendar-scroll" {...scrollArea}>
 			<div
 				className="calendar-inner"
 				style={{ "--weeks": weeks.length } as React.CSSProperties}
@@ -73,13 +79,17 @@ function ContributionCalendar({
 						<span key={week[0]?.date}>{labels[index]}</span>
 					))}
 				</div>
-				<div className="calendar-days" role="img" aria-label={summary}>
+				<div
+					className="calendar-days"
+					role="img"
+					aria-label={`${total} contributions in the last year`}
+				>
 					{contributions.map((day) => (
 						<span key={day.date} data-level={day.level} title={describe(day)} />
 					))}
 				</div>
 			</div>
-		</section>
+		</div>
 	);
 }
 
@@ -95,8 +105,9 @@ function ProfileLink() {
 }
 
 // In Public: the second half of the night band, under a rule after How I
-// Build. The standard calendar on a Night Panel, kept conventional on purpose
-// so evaluators read it instantly. Data is live, fetched on the server.
+// Build, with no panel. The statement and four stats share the top row; the
+// standard calendar runs the full width below, kept conventional on purpose so
+// evaluators read it instantly. Data is live, fetched on the server.
 export function GitHubSection({ activity }: { activity: GitHubActivityData }) {
 	const { github } = portfolio;
 
@@ -108,15 +119,11 @@ export function GitHubSection({ activity }: { activity: GitHubActivityData }) {
 		>
 			<div className="rails">
 				<div className="github-divider" />
-				<h2 id="github-title" className="github-statement text-statement">
-					{github.statement.lead}{" "}
-					<span className="quiet">{github.statement.continuation}</span>
-				</h2>
-
-				<div className="github-panel">
-					{activity.status === "ready" ? (
-						<ReadyPanel activity={activity} />
-					) : (
+				{activity.status === "ready" ? (
+					<Activity activity={activity} />
+				) : (
+					<>
+						<Statement />
 						<div className="github-fallback">
 							<h3 className="text-subtitle">{github[activity.status].title}</h3>
 							<p className="mt-3 text-night-text-secondary">
@@ -126,51 +133,63 @@ export function GitHubSection({ activity }: { activity: GitHubActivityData }) {
 								<ProfileLink />
 							</div>
 						</div>
-					)}
-				</div>
+					</>
+				)}
 			</div>
 		</section>
 	);
 }
 
-function ReadyPanel({
+function Statement() {
+	const { statement } = portfolio.github;
+
+	return (
+		<h2 id="github-title" className="github-statement text-statement">
+			{statement.lead} <span className="quiet">{statement.continuation}</span>
+		</h2>
+	);
+}
+
+function Activity({
 	activity,
 }: {
 	activity: Extract<GitHubActivityData, { status: "ready" }>;
 }) {
-	const { stats } = portfolio.github;
+	const { stats, coverage } = portfolio.github;
 	const total = activity.contributions
 		.reduce((sum, day) => sum + day.count, 0)
 		.toLocaleString("en-US");
+	const streak = `${activity.longestStreak} ${activity.longestStreak === 1 ? "day" : "days"}`;
 
 	return (
 		<>
-			<p className="text-night-text-secondary">
-				<span className="text-paper tabular-nums">{total}</span> contributions
-				in the last year
-			</p>
-			<ContributionCalendar
-				contributions={activity.contributions}
-				total={total}
-			/>
-			<div className="github-panel-footer">
+			<div className="github-head">
+				<Statement />
 				<dl className="github-stats">
+					<div>
+						<dt>{stats.contributions}</dt>
+						<dd>{total}</dd>
+					</div>
 					<div>
 						<dt>{stats.activeDays}</dt>
 						<dd>{activity.activeDays}</dd>
 					</div>
 					<div>
 						<dt>{stats.longestStreak}</dt>
-						<dd>
-							{activity.longestStreak}{" "}
-							{activity.longestStreak === 1 ? "day" : "days"}
-						</dd>
+						<dd>{streak}</dd>
 					</div>
 					<div>
 						<dt>{stats.repositories}</dt>
 						<dd>{activity.repositoryCount}</dd>
 					</div>
 				</dl>
+			</div>
+			<ContributionCalendar
+				contributions={activity.contributions}
+				total={total}
+			/>
+			<div className="github-footer">
+				<p>{coverage}</p>
 				<ProfileLink />
 			</div>
 		</>
