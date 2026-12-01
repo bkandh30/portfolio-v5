@@ -95,70 +95,103 @@ export const portfolio = {
 		],
 	},
 	how: {
-		// One two-tone sentence. Budget: 20 words, 2 lines on desktop.
+		// The page's one larger statement: Display size, two-tone.
 		statement: {
 			lead: "How I build.",
-			continuation:
-				"Three habits behind everything I ship, each with the evidence beside it.",
+			continuation: "I decide; the agent types.",
 		},
-		// How Bhavya works, not one project: each principle sits beside one piece of
-		// real evidence. Evidence comes from jobs (described without internal
-		// detail), this site's documented process, or the future flagship; never
-		// from the tutorial-built projects. Everything below is placeholder until
-		// the content pass. Budget per principle: a short title, 2 sentences, and
-		// evidence of at most 3 rows or 5 steps.
-		principles: [
+		// The featured principle: a lead paragraph (18px, two or three sentences),
+		// then one annotated pull request as its evidence.
+		lead: "I write the spec and the checks first. An AI agent writes the change, and I review and measure it before it merges. When it is wrong, I fix the spec, not the code.",
+		// PLACEHOLDER: no real Go concurrency work of Bhavya's is on hand. Replace
+		// the pull request and its notes with a real one before launch; the
+		// flagship project is the likely source. The layout takes any pull request.
+		source: { name: "a pull request of mine", detail: "" },
+		pullRequest: {
+			title: "fix: bound concurrent fetches and stop dropping errors",
+			state: "Merged",
+			checks: ["go vet", "go test -race", "golangci-lint", "Build"],
+			file: "internal/sync/fetch.go",
+			signature:
+				"func (s *Syncer) FetchAll(ctx context.Context, ids []string) ([]Record, error)",
+			// Two-space indents. Keep each line short enough to fit its pane at
+			// 1440px (about 50 characters); longer lines scroll inside the pane.
+			before: [
+				"  var wg sync.WaitGroup",
+				"  var mu sync.Mutex",
+				"  var out []Record",
+				"  for _, id := range ids {",
+				"    wg.Add(1)",
+				"    go func(id string) {",
+				"      defer wg.Done()",
+				"      r, _ := s.client.Get(ctx, id)",
+				"      mu.Lock()",
+				"      out = append(out, r)",
+				"      mu.Unlock()",
+				"    }(id)",
+				"  }",
+				"  wg.Wait()",
+				"  return out, nil",
+			],
+			after: [
+				"  out := make([]Record, len(ids))",
+				"  g, ctx := errgroup.WithContext(ctx)",
+				"  g.SetLimit(8)",
+				"  for i, id := range ids {",
+				"    g.Go(func() error {",
+				"      r, err := s.client.Get(ctx, id)",
+				"      if err != nil {",
+				'        return fmt.Errorf("fetch %s: %w", id, err)',
+				"      }",
+				"      out[i] = r",
+				"      return nil",
+				"    })",
+				"  }",
+				"  return out, g.Wait()",
+			],
+		},
+		// Work's annotation note: a title, one sentence, an optional code strip.
+		// Exactly three, in this order.
+		notes: [
 			{
-				title: "I decide; the agent types.",
-				description:
-					"I write the spec and the checks first, then review every change an AI agent makes against them. Nothing merges that I have not measured or read.",
-				source: { name: "this site", detail: "built with Claude Code" },
-				evidence: {
-					kind: "table",
-					label: "Placeholder evidence table",
-					columns: ["Placeholder item", "Reference", "Built"],
-					rows: [
-						["Placeholder measurement", "Value", "Value"],
-						["Placeholder measurement", "Value", "Value"],
-						["Placeholder measurement", "Value", "Value"],
-					],
-				},
+				title: "My spec",
+				text: "At most eight calls to the upstream at once. Keep the input order. One failure stops the rest and reaches the caller.",
 			},
+			{
+				title: "The agent's change",
+				text: "An errgroup with a limit replaced the WaitGroup, the mutex, and the error it threw away.",
+				code: "g.SetLimit(8)",
+			},
+			{
+				title: "My check",
+				text: "Ran it under the race detector with 5,000 IDs and an upstream that fails halfway.",
+				code: "go test -race -count=20 ./internal/sync",
+			},
+		],
+		// The other two principles, as text only. Evidence comes from jobs
+		// (described without internal detail), this site's documented process, or
+		// the future flagship; never from the tutorial-built projects. Budget: a
+		// short title and two sentences. A source's detail carries its own leading
+		// punctuation.
+		principles: [
 			{
 				title: "I make failure visible.",
 				description:
 					"When work can fail, I give the failure a place to land and someone to tell, instead of letting it disappear in a log.",
+				// PLACEHOLDER until the content pass.
 				source: {
 					name: "Softpoint",
-					detail: "described without internal detail",
-				},
-				evidence: {
-					kind: "flow",
-					label: "Placeholder evidence flow with five steps",
-					steps: ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5"],
-					// The first steps are the path that runs; the rest are how failure
-					// is handled, drawn as dashed outlines.
-					handled: 2,
-					note: "Placeholder: a short note on where this comes from.",
+					detail: ", described without internal detail",
 				},
 			},
 			{
 				title: "I ship the smallest useful version.",
 				description:
-					"I cut scope until the first version can ship, and write down what waits and why, so nothing is lost and nothing ships half-done.",
+					"I cut scope until the first version can ship, and write down what waits and why.",
 				source: {
 					name: "this site",
-					detail: "cut and deferred during the redesign",
-				},
-				evidence: {
-					kind: "table",
-					label: "Placeholder evidence table",
-					columns: ["Placeholder item", "Decision", "Why"],
-					rows: [
-						["Placeholder item", "Decision", "Reason"],
-						["Placeholder item", "Decision", "Reason"],
-						["Placeholder item", "Decision", "Reason"],
-					],
+					detail:
+						". The Timeline, Capabilities and a blog were cut; case studies wait.",
 				},
 			},
 		],
