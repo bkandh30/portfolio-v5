@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 import { portfolio } from "../data/portfolio";
 import type { Contribution, GitHubActivityData } from "../lib/github";
 import { useOverflowsX } from "../lib/use-overflows-x";
@@ -36,6 +36,45 @@ function monthLabels(weeks: Contribution[][]) {
 	return labels;
 }
 
+// Phones open the calendar on the newest week, so the month label at the box's
+// left edge can be cut in half (the "y" of "May"). While the calendar sits at
+// that opening position, a label cut by the left edge is hidden; once it is
+// scrolled, every label shows again.
+function useHideCutLabel(ref: RefObject<HTMLElement | null>) {
+	useEffect(() => {
+		const box = ref.current;
+		if (!box) return;
+		const labels = [
+			...box.querySelectorAll<HTMLElement>(".calendar-months > span"),
+		].filter((label) => label.textContent);
+
+		const update = () => {
+			const atOpening = Math.abs(box.scrollLeft) < 1;
+			const edge = box.getBoundingClientRect().left;
+			for (const label of labels) {
+				const text = document.createRange();
+				text.selectNodeContents(label);
+				const { left, right } = text.getBoundingClientRect();
+				label.toggleAttribute(
+					"data-cut",
+					atOpening && left < edge - 0.5 && right > edge + 0.5,
+				);
+			}
+		};
+		update();
+
+		const observer = new ResizeObserver(update);
+		observer.observe(box);
+		box.addEventListener("scroll", update, { passive: true });
+		document.fonts?.ready.then(update);
+
+		return () => {
+			observer.disconnect();
+			box.removeEventListener("scroll", update);
+		};
+	}, [ref]);
+}
+
 function describe({ count, date }: Contribution) {
 	const noun = count === 1 ? "contribution" : "contributions";
 	return `${count} ${noun} on ${DAY.format(new Date(`${date}T00:00:00Z`))}`;
@@ -61,6 +100,7 @@ function ContributionCalendar({
 				tabIndex: 0,
 			} as const)
 		: {};
+	useHideCutLabel(ref);
 
 	const weeks: Contribution[][] = [];
 	for (let index = 0; index < contributions.length; index += 7) {
