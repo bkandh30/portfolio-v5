@@ -449,8 +449,9 @@ body,
 		transform: translateX(3px);
 	}
 
-	/* Phones keep 44px targets; desktop links can sit tighter in running text. */
-	@media (min-width: 48rem) {
+	/* Touch screens keep 44px targets at every width (tablets and landscape phones
+	included); only a mouse or trackpad lets links sit tighter in running text. */
+	@media (min-width: 48rem) and (pointer: fine) {
 		.action-link {
 			min-height: 2rem;
 		}
@@ -1612,11 +1613,29 @@ body,
 	}
 
 	.site-footer a {
+		position: relative;
 		color: var(--neutral-600);
 		text-decoration: underline;
 		text-decoration-color: var(--neutral-100);
 		text-underline-offset: 0.25em;
 		transition: color 0.3s var(--ease-control);
+	}
+
+	/* The credits are 17px-tall words in a sentence. An invisible strip above and
+	below makes each one about 45px tall to a finger, without moving the text or
+	growing the focus ring. The footer's own padding has room for it. When the
+	sentence wraps on a phone, one link's strip reaches over the line above, so
+	the strips sit behind the sentence's text: a tap on a word always goes to that
+	word, and only taps on empty space fall to the nearest strip. */
+	.site-footer p {
+		isolation: isolate;
+	}
+
+	.site-footer a::after {
+		position: absolute;
+		z-index: -1;
+		inset: -0.875rem 0;
+		content: "";
 	}
 
 	.site-footer a:hover {
@@ -1986,6 +2005,15 @@ body,
 		button off the screen. */
 		color: var(--neutral-990);
 		text-decoration: none;
+		position: relative;
+	}
+
+	/* The name is 24px tall; an invisible strip above and below makes it 44px to a
+	finger inside the 64px bar, without moving it or growing the focus ring. */
+	.site-wordmark::after {
+		position: absolute;
+		inset: -0.625rem 0;
+		content: "";
 	}
 
 	.site-wordmark:hover {
