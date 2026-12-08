@@ -39,6 +39,11 @@ export function HeroSection() {
 						<div className="opening-portrait">
 							<img
 								src={hero.portrait.src}
+								srcSet={hero.portrait.srcSet}
+								// The image is 1.18 times the panel's width: 6.5rem panels on
+								// phones, at most 21rem from 900px up (see styles.css). em here
+								// follows the browser's text size, as rem does in the CSS.
+								sizes="(min-width: 56.25em) 25em, 7.75em"
 								alt={hero.portrait.alt}
 								width={hero.portrait.width}
 								height={hero.portrait.height}
