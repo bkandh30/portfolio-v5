@@ -75,8 +75,10 @@ export function SiteHeader() {
 				className="site-header"
 				data-menu-open={isMenuOpen || undefined}
 			>
-				{/* 64px bar below the desktop layout, as on stripe.com; 72px with the links. */}
-				<div className="site-header-inner flex h-16 items-center gap-7 min-[56.25rem]:h-[var(--header-height)]">
+				{/* 64px bar below the desktop layout, as on stripe.com; 72px with the links.
+				The 28px gap does not grow with the browser's text size, so the name and
+				the menu button still fit a 320px phone at doubled text. */}
+				<div className="site-header-inner flex h-16 items-center gap-[min(1.75rem,28px)] min-[56.25rem]:h-[var(--header-height)]">
 					<a href="/" className="site-wordmark">
 						Bhavya Kandhari
 					</a>

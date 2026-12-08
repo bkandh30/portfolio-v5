@@ -1,5 +1,6 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode, useRef } from "react";
 import { portfolio } from "../data/portfolio";
+import { useOverflowsX } from "../lib/use-overflows-x";
 import { ActionLink } from "./ui/button";
 
 type ProjectLink = { label: string; href: string };
@@ -82,6 +83,26 @@ function Diagram({
 	);
 }
 
+// The panel behind a diagram. With a large browser text size a diagram can be
+// wider than a phone; it then scrolls inside the panel instead of widening the
+// page, and the panel takes a Tab stop and a name only while it scrolls.
+function WorkVisual({ name, children }: { name: string; children: ReactNode }) {
+	const ref = useRef<HTMLDivElement>(null);
+	const scrollArea = useOverflowsX(ref)
+		? ({
+				role: "region",
+				"aria-label": `${name} diagram`,
+				tabIndex: 0,
+			} as const)
+		: {};
+
+	return (
+		<div ref={ref} className="work-visual" {...scrollArea}>
+			{children}
+		</div>
+	);
+}
+
 // Work: the lead project's text sits beside the section statement, so the
 // screen in its colour field follows what it shows. Supporting projects are
 // compact rows on Pale Paper, their text on the same column line as the lead's.
@@ -134,9 +155,9 @@ export function WorkSection() {
 
 				{work.supporting.map((project) => (
 					<article key={project.name} className="work-row">
-						<div className="work-visual">
+						<WorkVisual name={project.name}>
 							<Diagram {...project.diagram} />
-						</div>
+						</WorkVisual>
 						<div>
 							<h3 className="text-subtitle">{project.name}</h3>
 							<p className="mt-3 text-ink-secondary">{project.summary}</p>
