@@ -15,6 +15,10 @@ export const portfolio = {
 		availability: "Open to opportunities",
 		portrait: {
 			src: "/images/bhavya-kandhari-cutout.webp",
+			// A half-size copy for phones and 1x screens. Remake it from the final
+			// portrait when that arrives.
+			srcSet:
+				"/images/bhavya-kandhari-cutout-432.webp 432w, /images/bhavya-kandhari-cutout.webp 864w",
 			alt: "Portrait of Bhavya Kandhari",
 			width: 864,
 			height: 1080,
