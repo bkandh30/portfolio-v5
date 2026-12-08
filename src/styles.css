@@ -211,7 +211,6 @@ body,
 
 	body {
 		margin: 0;
-		overflow-x: hidden;
 		background-color: var(--background);
 		color: var(--foreground);
 		font-family: var(--font-sans);
@@ -571,6 +570,12 @@ body,
 			padding: 0;
 		}
 
+		/* Stacked, the dates have the full width. They fit on one line at normal
+		text sizes; at large ones they wrap instead of widening the page. */
+		.career-when {
+			white-space: normal;
+		}
+
 		.career-what {
 			margin-top: 0.5rem;
 		}
@@ -719,11 +724,12 @@ body,
 		display: flex;
 		min-height: 10rem;
 		align-items: center;
-		justify-content: center;
 		border: 1px solid var(--neutral-50);
 		border-radius: var(--radius-panel);
 		background: var(--neutral-25);
 		padding: 1rem;
+		/* Only with a large browser text size is a diagram wider than the panel. */
+		overflow-x: auto;
 	}
 
 	/* Diagrams run left to right at every width: they fit a phone with tighter
@@ -779,8 +785,12 @@ body,
 		white-space: nowrap;
 	}
 
+	/* Centred by its own margins rather than the panel's justify-content: when it
+	is wider than the panel, the margins drop to zero and it starts at the left
+	edge, so its first node can be scrolled to. */
 	.work-diagram {
 		--work-link: 0.75rem;
+		margin-inline: auto;
 	}
 
 	.work-link {
@@ -1304,7 +1314,9 @@ body,
 			transparent 1.3px
 		);
 		background-size: 20px 20px;
-		padding: 1rem;
+		/* The side padding stays 16px with a large browser text size, so a
+		320px phone keeps room for the tool names. */
+		padding: 1rem min(1rem, 16px);
 	}
 
 	.stack-map {
@@ -1321,7 +1333,8 @@ body,
 		border: 1px solid var(--neutral-100);
 		border-radius: var(--radius-panel);
 		background: var(--neutral-0);
-		padding: 1.125rem 1.25rem 1.25rem;
+		/* As on the stage, the side padding stays 20px at large text sizes. */
+		padding: 1.125rem min(1.25rem, 20px) 1.25rem;
 	}
 
 	/* Category names in Ink, so they no longer read as links. */
@@ -2074,10 +2087,12 @@ body,
 	}
 
 	/* Faint violet square, a step darker on hover and while open. */
+	/* 44px at every text size: it holds only a 16px icon, and a larger button
+	pushed itself off a 320px phone at doubled text. */
 	.menu-toggle {
 		display: grid;
-		width: 2.75rem;
-		height: 2.75rem;
+		width: min(2.75rem, 44px);
+		height: min(2.75rem, 44px);
 		place-items: center;
 		border-radius: var(--radius-control);
 		background: var(--brand-25);
