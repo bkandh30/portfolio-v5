@@ -1216,6 +1216,11 @@ body,
 		white-space: nowrap;
 	}
 
+	/* A label cut by the left edge when a phone opens the calendar. */
+	.calendar-months > [data-cut] {
+		visibility: hidden;
+	}
+
 	.calendar-days {
 		grid-template-rows: repeat(7, auto);
 		grid-auto-flow: column;
