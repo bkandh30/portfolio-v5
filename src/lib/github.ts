@@ -14,7 +14,10 @@ const CACHE_TTL = 60 * 60 * 1000;
 // After a failure with nothing cached, wait this long before asking GitHub
 // again, so an outage does not hold up every page view by the full timeout.
 const FAILURE_TTL = 5 * 60 * 1000;
-const REQUEST_TIMEOUT = 4000;
+// GitHub answers in under a second once warm, but the first request after a
+// quiet spell was measured at 4.1s. Visitors rarely wait on this: the page is
+// served from Vercel's cache and refreshed in the background.
+const REQUEST_TIMEOUT = 8000;
 
 const LEVELS: Record<string, ContributionLevel> = {
 	NONE: 0,
