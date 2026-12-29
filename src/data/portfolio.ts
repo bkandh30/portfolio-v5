@@ -1,5 +1,24 @@
 // Draft content stays centralized so final copy can change without reshaping components.
 export const portfolio = {
+	// The page title, link previews and canonical link. `public/robots.txt` and
+	// `public/sitemap.xml` repeat the address; change all three together.
+	// The description follows the resume update.
+	site: {
+		name: "Bhavya Kandhari",
+		firstName: "Bhavya",
+		lastName: "Kandhari",
+		title: "Bhavya Kandhari | Backend Software Engineer",
+		url: "https://bhavyakandhari.vercel.app/",
+		locale: "en_US",
+		// The link-preview image. LinkedIn and Slack keep old copies by address,
+		// so a changed image needs a new file name.
+		image: {
+			src: "/og-image.png",
+			width: 1200,
+			height: 630,
+			alt: "Bhavya Kandhari, Backend Software Engineer",
+		},
+	},
 	hero: {
 		// One two-tone sentence: the lead in Ink, the rest in Quiet Slate.
 		// Budget: 25 words, 4 lines on desktop.
@@ -383,7 +402,7 @@ export const portfolio = {
 			continuation: "I'm open to new roles.",
 		},
 		email: {
-			address: "apply.bhavya.kandhari@gmail.com",
+			address: "bhavyakandhari.sde@gmail.com",
 			send: "Send email",
 			copy: { idle: "Copy email", copied: "Copied", failed: "Copy failed" },
 			announcements: {
