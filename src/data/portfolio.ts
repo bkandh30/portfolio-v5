@@ -1,13 +1,19 @@
 // Draft content stays centralized so final copy can change without reshaping components.
 export const portfolio = {
-	// The page title, link previews and canonical link. `public/robots.txt` and
-	// `public/sitemap.xml` repeat the address; change all three together.
-	// The description follows the resume update.
+	// The page title, description, link previews, canonical link and structured
+	// data. `public/robots.txt` and `public/sitemap.xml` repeat the address;
+	// change all three together. Facts here must match Experience and the resume.
 	site: {
 		name: "Bhavya Kandhari",
 		firstName: "Bhavya",
 		lastName: "Kandhari",
 		title: "Bhavya Kandhari | Backend Software Engineer",
+		// About 150 characters, the most Google shows.
+		description:
+			"Backend software engineer at Soft Point, previously at PayPal and Visa. Go, Python and Java services built to stay correct when things fail.",
+		jobTitle: "Software Development Engineer",
+		employer: "Soft Point",
+		schools: ["Arizona State University", "Amity University"],
 		url: "https://bhavyakandhari.vercel.app/",
 		locale: "en_US",
 		// The link-preview image. LinkedIn and Slack keep old copies by address,
@@ -44,8 +50,8 @@ export const portfolio = {
 		},
 		// Must match the current and past roles in Experience.
 		note: {
-			role: "Software Engineer II, Softpoint",
-			previously: "Previously at Liberty Mutual and EY GDS",
+			role: "Software Development Engineer, Soft Point",
+			previously: "Previously at PayPal, Visa and EY",
 		},
 	},
 	work: {
@@ -95,13 +101,15 @@ export const portfolio = {
 			{
 				name: "EchoForge",
 				summary:
-					"A text-to-speech workspace. I modeled organization-owned voices and generations, and connected typed APIs to generated media.",
+					"A text-to-speech workspace. I modeled organization-owned voices and generations, and connected typed APIs to a Python speech service and generated media.",
 				stack: [
 					"Next.js",
 					"TypeScript",
 					"tRPC",
 					"PostgreSQL",
-					"Clerk",
+					"Python",
+					"FastAPI",
+					"Modal",
 					"Cloudflare R2",
 				],
 				links: [
@@ -110,9 +118,14 @@ export const portfolio = {
 				],
 				diagram: {
 					label:
-						"EchoForge: typed tRPC APIs lead to Prisma and PostgreSQL for records, and to Cloudflare R2 for generated media",
+						"EchoForge: typed tRPC APIs lead to Prisma and PostgreSQL for records, to a FastAPI speech service on Modal, and to Cloudflare R2 for generated media",
 					from: "tRPC",
-					branches: [["Prisma", "PostgreSQL"], ["Cloudflare R2"]],
+					branches: [
+						["Prisma", "PostgreSQL"],
+						// One node: Modal hosts the FastAPI service, it is not a next step.
+						["FastAPI on Modal"],
+						["Cloudflare R2"],
+					],
 				},
 			},
 		],
@@ -201,20 +214,20 @@ export const portfolio = {
 				title: "I make failure visible.",
 				description:
 					"When work can fail, I give the failure a place to land and someone to tell, instead of letting it disappear in a log.",
-				// PLACEHOLDER until the content pass.
 				source: {
-					name: "Softpoint",
-					detail: ", described without internal detail",
+					name: "Soft Point",
+					detail:
+						", where retried settlement messages no longer duplicate, and errors are classified and audit-logged.",
 				},
 			},
 			{
 				title: "I ship the smallest useful version.",
 				description:
-					"I cut scope until the first version can ship, and write down what waits and why.",
+					"I look for the smallest change that fixes the real problem, then measure whether it did.",
 				source: {
-					name: "this site",
+					name: "Soft Point",
 					detail:
-						". The Timeline, Capabilities and a blog were cut; case studies wait.",
+						", where replacing emulated Docker builds with Go cross-compilation cut median build time from 8 to 2 minutes.",
 				},
 			},
 		],
@@ -261,25 +274,21 @@ export const portfolio = {
 		// Names in a tool's evidence that are employers: they are set a shade
 		// darker than project names, and a tool citing one gets the
 		// professional-use dot. Must match the evidence spelling below.
-		employers: ["Softpoint", "Liberty Mutual", "EY GDS"],
+		employers: ["Soft Point", "PayPal", "Visa", "EY"],
 		// The key under the stage, explaining the dot.
 		professionalKey: "Used in a professional role",
 		// The stack drawn as the system it is: Client, APIs, Services and Data left
 		// to right, on a Platform base. Every tool names where it was used, so each
-		// skill carries its own proof. All mappings are from the approved preview
-		// and still unconfirmed: Bhavya confirms each at the content pass (Softpoint
-		// is missing, Node.js is inferred, Python is undecided).
+		// skill carries its own proof. Mapped from the resume (December 2026) and
+		// the projects' source. Left off because no role or project names them:
+		// AWS, GCP, Kubernetes, Terraform, RabbitMQ and Pub/Sub.
 		layers: [
 			{
 				name: "Client",
 				role: "Interfaces people use",
 				tools: [
-					{ name: "React", evidence: "Liberty Mutual, Scouttrace, EchoForge" },
-					{
-						name: "TypeScript",
-						evidence: "Liberty Mutual, Scouttrace, EchoForge",
-					},
-					{ name: "Angular", evidence: "EY GDS" },
+					{ name: "React", evidence: "EY, Scouttrace, EchoForge" },
+					{ name: "TypeScript", evidence: "Scouttrace, EchoForge, this site" },
 					{ name: "Next.js", evidence: "EchoForge" },
 					{ name: "TanStack Start", evidence: "Scouttrace, this site" },
 					{ name: "Tailwind CSS", evidence: "Scouttrace, this site" },
@@ -288,11 +297,10 @@ export const portfolio = {
 			{
 				name: "APIs",
 				role: "Contracts between systems",
-				// JWT was listed with GoFlix as evidence, but GoFlix does not use JWT, so
-				// it is left out until there is real evidence for it.
 				tools: [
-					{ name: "REST APIs", evidence: "Liberty Mutual, EY GDS" },
-					{ name: "Spring Security", evidence: "Liberty Mutual" },
+					{ name: "REST APIs", evidence: "PayPal, Visa, EY" },
+					{ name: "OAuth 2.0", evidence: "Visa" },
+					{ name: "JWT", evidence: "Visa, EY" },
 					{ name: "tRPC", evidence: "EchoForge" },
 				],
 			},
@@ -302,12 +310,12 @@ export const portfolio = {
 				// The one Night panel, larger and raised.
 				core: true,
 				tools: [
-					{ name: "Java", evidence: "Liberty Mutual, EY GDS" },
-					{ name: "Spring Boot", evidence: "Liberty Mutual, EY GDS" },
-					{ name: "Spring Batch", evidence: "EY GDS" },
-					{ name: "Kafka", evidence: "Liberty Mutual" },
-					{ name: "Go", evidence: "GoFlix" },
-					{ name: "Rust", evidence: "Metered Finance API" },
+					{ name: "Go", evidence: "Soft Point" },
+					{ name: "Java", evidence: "Visa, EY" },
+					{ name: "Spring Boot", evidence: "Visa, EY" },
+					{ name: "Python", evidence: "PayPal, EchoForge" },
+					{ name: "FastAPI", evidence: "PayPal, EchoForge" },
+					{ name: "Kafka", evidence: "Visa" },
 					{ name: "Node.js", evidence: "Scouttrace, EchoForge" },
 				],
 			},
@@ -317,11 +325,10 @@ export const portfolio = {
 				tools: [
 					{
 						name: "PostgreSQL",
-						evidence: "Liberty Mutual, Scouttrace, EchoForge, GoFlix",
+						evidence: "PayPal, Visa, EY, Scouttrace, EchoForge",
 					},
-					{ name: "MySQL", evidence: "EY GDS" },
-					{ name: "SQL", evidence: "EY GDS" },
-					{ name: "JPA (Hibernate)", evidence: "EY GDS" },
+					{ name: "MySQL", evidence: "Soft Point" },
+					{ name: "Redis", evidence: "Visa" },
 					{ name: "Prisma", evidence: "Scouttrace, EchoForge" },
 				],
 			},
@@ -331,9 +338,9 @@ export const portfolio = {
 				// The base: a full-width row under the four layers on desktop.
 				base: true,
 				tools: [
-					{ name: "AWS", evidence: "Liberty Mutual, EY GDS" },
-					{ name: "Docker", evidence: "Liberty Mutual" },
-					{ name: "Jenkins", evidence: "Liberty Mutual" },
+					{ name: "Docker", evidence: "Soft Point, Visa" },
+					{ name: "Oracle Cloud", evidence: "Soft Point" },
+					{ name: "Testcontainers", evidence: "Soft Point" },
 					{ name: "GitHub Actions", evidence: "This site" },
 					{ name: "Vercel", evidence: "Scouttrace, this site" },
 					{ name: "Cloudflare R2", evidence: "EchoForge" },
@@ -346,60 +353,68 @@ export const portfolio = {
 		// on the right. Statement budget: 20 words, 2 lines.
 		statement: {
 			lead: "Where I've worked.",
-			continuation: "From enterprise systems to product engineering.",
+			continuation: "Backend services that keep working.",
 		},
-		// PLACEHOLDER copy until the content pass. One sentence, 18px.
-		lead: "Backend systems first: batch processing at EY, insurance services at Liberty Mutual, and now product engineering at Softpoint.",
-		// One table row each, newest first; must match the Opening's note.
-		// Budget: 3 short bullets per role.
+		// One sentence, 18px. Describes the range of the work; it should not
+		// narrow Bhavya to one domain such as payments.
+		lead: "Go at Soft Point, Python at PayPal, Java at Visa and EY: different stacks, the same focus on services that stay correct when something fails.",
+		// One table row each, newest first; must match the Opening's note and the
+		// resume. Budget: one short paragraph of two sentences per role, describing
+		// the work rather than listing resume bullets.
 		roles: [
 			{
-				title: "Software Engineer II",
-				company: "Softpoint",
+				title: "Software Development Engineer",
+				company: "Soft Point",
 				dates: "May 2026 to present",
-				highlights: ["Placeholder: role details to be added."],
+				highlights: [
+					"Building event-driven Go services that generate settlement records for four card networks. The focus is reliability and extensibility: retries that can't settle twice, clear failure handling, and network layouts defined as data instead of code.",
+				],
 			},
 			{
-				title: "Software Engineer",
-				company: "Liberty Mutual Insurance, contract",
-				dates: "Jan 2025 to May 2026",
+				title: "Software Development Engineer 1",
+				company: "PayPal, contract",
+				dates: "Nov 2025 to May 2026",
 				highlights: [
-					"Built backend services for policy and claims workflows, with an emphasis on API design, secure data access, and production reliability.",
-					"Contributed to event-driven integrations and internal frontend workflows across core insurance systems.",
+					"Built backend services in Python and FastAPI for operational workflows, focused on request validation, asynchronous processing and faster PostgreSQL queries. Also made event-driven processing recover cleanly from failures.",
+				],
+			},
+			{
+				title: "Software Development Engineer",
+				company: "Visa",
+				dates: "Aug 2024 to Oct 2025",
+				highlights: [
+					"Built payment authorization services in Java and Spring Boot, covering transaction validation, API performance and secure access. Also worked on Kafka event handling and the logging and tracing behind production support.",
 				],
 			},
 			{
 				title: "Associate Software Engineer",
-				company: "EY GDS",
+				company: "EY",
 				dates: "Sep 2020 to Jul 2023",
 				highlights: [
-					"Developed backend systems and batch-processing workflows for document-heavy business operations.",
-					"Built service integrations, operational tooling, and internal dashboards for business teams.",
+					"Developed enterprise workflow services in Java and Spring Boot, with an emphasis on business validation and maintainable service layers. Also built responsive React interfaces on those APIs, and the tests behind each release.",
 				],
 			},
 		],
-		// Two compact rows at the end of the same table. From the legacy
-		// portfolio; exact degree wording is still to be confirmed at the content
-		// pass.
+		// Two compact rows at the end of the same table. Degree names follow the
+		// resume; the dates come from the legacy portfolio.
 		education: [
 			{
-				degree: "Master of Science in Computer Science",
+				degree: "Master of Computer Science",
 				school: "Arizona State University",
 				dates: "Aug 2023 to May 2025",
 			},
 			{
-				degree: "Bachelor of Technology in Computer Science",
-				school: "Amity University Noida",
+				degree: "Bachelor of Technology in Computer Science and Engineering",
+				school: "Amity University",
 				dates: "Aug 2017 to May 2021",
 			},
 		],
 	},
 	contact: {
-		// The page's closing statement: one Display line, two-tone. The
-		// continuation is PLACEHOLDER copy until the content pass.
+		// The page's closing statement: one Display line, two-tone.
 		statement: {
 			lead: "Let's talk.",
-			continuation: "I'm open to new roles.",
+			continuation: "I'm open to new roles and to relocation.",
 		},
 		email: {
 			address: "bhavyakandhari.sde@gmail.com",

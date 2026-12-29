@@ -43,7 +43,7 @@ export function SkillsSection() {
 	);
 }
 
-// "Liberty Mutual, Scouttrace" with employer names set a shade darker.
+// "Visa, Scouttrace" with employer names set a shade darker.
 function Evidence({ evidence }: { evidence: string }) {
 	const names = evidence.split(", ");
 	const professional = names.some((name) => employers.includes(name));
