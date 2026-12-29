@@ -4,7 +4,10 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { preconnect } from "react-dom";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { portfolio } from "../data/portfolio";
 import appCss from "../styles.css?url";
+
+const { site } = portfolio;
 
 export const Route = createRootRoute({
 	head: () => ({
@@ -16,11 +19,17 @@ export const Route = createRootRoute({
 				name: "viewport",
 				content: "width=device-width, initial-scale=1",
 			},
-			{
-				title: "TanStack Start Starter",
-			},
+			// Each page sets its own title; the 404 page sets it in NotFound.
+			{ property: "og:site_name", content: site.name },
+			{ property: "og:locale", content: site.locale },
 		],
 		links: [
+			// The SVG for current browsers; the ICO (16, 32 and 48px) for older ones
+			// and for tools that only fetch /favicon.ico. Its sizes value stops
+			// Chrome from picking the ICO over the SVG.
+			{ rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+			{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 			{
 				rel: "stylesheet",
 				// Only the weights the page renders: Inter 400 and 500 (labels), Inter
@@ -36,7 +45,19 @@ export const Route = createRootRoute({
 		],
 	}),
 	shellComponent: RootDocument,
+	notFoundComponent: NotFound,
 });
+
+// The router's default 404 content, plus a real title. React moves the title
+// into the head. The page still returns a 404 status.
+function NotFound() {
+	return (
+		<>
+			<title>{`Page not found | ${site.name}`}</title>
+			<p>Not Found</p>
+		</>
+	);
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	// React puts these hints at the top of the head, ahead of every stylesheet,
