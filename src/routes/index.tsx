@@ -17,16 +17,40 @@ const ONE_HOUR = 60 * 60;
 const FIVE_MINUTES = 5 * 60;
 const ONE_DAY = 24 * ONE_HOUR;
 
-const { site } = portfolio;
+const { site, hero, contact } = portfolio;
 // Link previews need the image's full address, not a path.
 const imageUrl = new URL(site.image.src, site.url).href;
+
+// Tells search engines who the page is about, from facts the page shows.
+const profile = {
+	"@context": "https://schema.org",
+	"@type": "ProfilePage",
+	url: site.url,
+	mainEntity: {
+		"@type": "Person",
+		name: site.name,
+		url: site.url,
+		image: new URL(hero.portrait.src, site.url).href,
+		jobTitle: site.jobTitle,
+		worksFor: { "@type": "Organization", name: site.employer },
+		alumniOf: site.schools.map((name) => ({
+			"@type": "CollegeOrUniversity",
+			name,
+		})),
+		sameAs: contact.links
+			.filter((link) => link.href.startsWith("https://"))
+			.map((link) => link.href),
+	},
+};
 
 export const Route = createFileRoute("/")({
 	head: () => ({
 		meta: [
 			{ title: site.title },
+			{ name: "description", content: site.description },
 			{ property: "og:type", content: "profile" },
 			{ property: "og:title", content: site.title },
+			{ property: "og:description", content: site.description },
 			{ property: "og:url", content: site.url },
 			{ property: "og:image", content: imageUrl },
 			{ property: "og:image:type", content: "image/png" },
@@ -37,8 +61,10 @@ export const Route = createFileRoute("/")({
 			{ property: "profile:last_name", content: site.lastName },
 			{ name: "twitter:card", content: "summary_large_image" },
 			{ name: "twitter:title", content: site.title },
+			{ name: "twitter:description", content: site.description },
 			{ name: "twitter:image", content: imageUrl },
 			{ name: "twitter:image:alt", content: site.image.alt },
+			{ "script:ld+json": profile },
 		],
 		links: [{ rel: "canonical", href: site.url }],
 	}),
